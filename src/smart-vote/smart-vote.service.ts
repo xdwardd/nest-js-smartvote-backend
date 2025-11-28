@@ -749,17 +749,24 @@ END */
 /*BEGIN
 
     -- Check if the student_id already exists in the table
-    IF EXISTS (SELECT 1 FROM test_Test.table5 WHERE student_id = _student_id) THEN
+    IF EXISTS (SELECT 1 FROM test_Test.table5 WHERE student_id = _student_id AND election_type = _election_type ) THEN
         -- If the student_id exists, exit the procedure and return an error or message
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Student Already Voted';
     ELSE
         -- If student_id does not exist, proceed with the insert
        INSERT INTO test_Test.table5 (student_id, voters_id, fullname, email, department, election_type, president, vice_president, secretary, voted_date)
-		 VALUES (_student_id, _voters_id, _fullname, _email, _department, _election_type, _president, _vice_president, _secretray, NOW());
+		 VALUES (_student_id, _voters_id, _fullname, _email, _department, _election_type, _president, _vice_president, _secretary, NOW());
     END IF;
 
 END
 
+*/
+
+//? getVoteHistory
+/*
+BEGIN
+SELECT * FROM test_Test.table5 WHERE student_id = _student_id AND voters_id = _voters_id;
+END
 */
 
 //Database
@@ -882,3 +889,25 @@ ENGINE=InnoDB
 AUTO_INCREMENT=25
 ;
 */
+
+//?VoteHistory
+// CREATE TABLE `votehitory` (
+// 	`id` INT(10) NOT NULL AUTO_INCREMENT,
+// 	`student_id` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+// 	`voters_id` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+// 	`fullname` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+// 	`email` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+// 	`department` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+// 	`election_type` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+// 	`president` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+// 	`vice_president` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+// 	`secretary` VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+// 	`voted_date` DATE NULL DEFAULT NULL,
+// 	PRIMARY KEY (`id`) USING BTREE
+// )
+// COLLATE='latin1_swedish_ci'
+// ENGINE=InnoDB
+// AUTO_INCREMENT=18
+// ;
+
+
